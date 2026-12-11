@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10233f">
+<title>TONTI CASH — Aperçu</title>
+<style>
+:root{--navy:#10233f;--blue:#19375d;--gold:#e0b34f;--ink:#17263b;--muted:#718096;--bg:#f3f6fa;--line:#e6ebf1;--green:#16865c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}button,input{font:inherit}.app{max-width:520px;min-height:100vh;margin:auto;background:#fff;box-shadow:0 0 30px #10233f12;padding-bottom:82px}.top{background:var(--navy);color:white;padding:22px 20px 25px;border-radius:0 0 24px 24px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.4px}.mark{width:40px;height:40px;border-radius:13px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:22px}.sub{font-size:12px;color:#bdcce0;margin-top:3px}.hello{margin-top:24px;font-size:13px;color:#c4d0df}.top h1{font-size:23px;margin:5px 0 0}.content{padding:17px}.balance{background:linear-gradient(135deg,#19375d,#10233f);color:white;border-radius:18px;padding:19px;margin-top:-2px}.eyebrow{font-size:11px;letter-spacing:1px;color:#c6d3e3}.amount{font-size:29px;font-weight:800;margin:7px 0}.note{font-size:11px;color:#c6d3e3}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}.stats div{border-top:1px solid #ffffff35;padding-top:10px;font-size:12px;color:#c6d3e3}.stats b{display:block;color:#fff;font-size:15px;margin-top:4px}.section-title{font-size:17px;font-weight:800;margin:22px 0 12px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}.action{border:1px solid var(--line);border-radius:15px;padding:15px;background:white;text-align:left;cursor:pointer}.action .ico{font-size:22px}.action b{display:block;margin:8px 0 4px}.action small{color:var(--muted);font-size:11px}.action.primary{background:#fff8e8;border-color:#f1dfb5}.btn{border:0;background:var(--navy);color:white;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}.btn.gold{background:var(--gold);color:var(--navy)}.activity{border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}.activity small{display:block;color:var(--muted);margin-top:4px}.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#eaf7f0;color:var(--green);white-space:nowrap}.pill.wait{background:#fff4d9;color:#966a08}.amount-sm{font-weight:800;white-space:nowrap}.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(4,1fr);background:white;border-top:1px solid var(--line);padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}.tabs button{border:0;background:none;color:#7c8999;font-size:10px;display:grid;gap:4px;justify-items:center;cursor:pointer}.tabs button span{font-size:19px}.tabs button.active{color:var(--navy);font-weight:800}.panel{display:none}.panel.active{display:block}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:12px;font-weight:700}.field input,.field select{padding:12px;border:1px solid #dbe2eb;border-radius:10px;background:white;width:100%}.timeline{border-left:2px solid #dbe3ed;margin:12px 0 12px 8px;padding-left:17px}.step{margin:0 0 17px;position:relative}.step:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--gold);left:-23px;top:4px}.step small{color:var(--muted)}.disclaimer{background:#fff8e8;border:1px solid #f0dfb9;padding:11px;border-radius:12px;color:#745719;font-size:11px;line-height:1.5;margin-top:16px}.toast{font-size:12px;color:var(--green);margin-top:10px;min-height:18px}@media(min-width:600px){body{padding:20px 0}.app{border-radius:22px;overflow:hidden;min-height:calc(100vh - 40px)}.tabs{bottom:20px;border-radius:0 0 22px 22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="mark">₮</div><div>TONTI CASH<div class="sub">La finance communautaire</div></div></div><div class="hello">Bonjour, membre 👋</div><h1>Votre espace de suivi</h1></header>
+<main class="content">
+<section id="home" class="panel active">
+<div class="balance"><div class="eyebrow">MONTANT DE DÉMONSTRATION</div><div class="amount">150 000 FCFA</div><div class="note">Exemple fictif — aucun argent réel n'est détenu</div><div class="stats"><div>Contributions suivies<b>50 000 FCFA</b></div><div>Réceptions suivies<b>100 000 FCFA</b></div></div></div>
+<div class="section-title">Accès rapide</div><div class="actions">
+<button class="action primary" onclick="show('matching')"><span class="ico">🤝</span><b>Mes jumelages</b><small>Voir les demandes et partenaires</small></button>
+<button class="action" onclick="show('wallet')"><span class="ico">▣</span><b>Opérations</b><small>Consulter le suivi fictif</small></button>
+</div>
+<div class="section-title">Activité récente</div>
+<div class="activity"><div>Réception confirmée<small>TC-001 · Exemple de démonstration</small></div><span class="pill">Confirmée</span></div>
+<div class="activity"><div>Demande en attente<small>TC-002 · Exemple de démonstration</small></div><span class="pill wait">En attente</span></div>
+</section>
+<section id="matching" class="panel">
+<div class="section-title">Espace jumelage</div><p style="color:#718096;font-size:13px">Suivez les demandes, les propositions et les confirmations entre participants.</p>
+<div class="activity"><div><b>TC-001 · 25 000 FCFA</b><small>Proposition acceptée</small></div><span class="pill wait">Paiement déclaré</span></div>
+<div class="timeline"><div class="step">Demande créée <small>Étape terminée</small></div><div class="step">Proposition acceptée <small>Étape terminée</small></div><div class="step">Paiement déclaré <small>En attente de confirmation de réception</small></div><div class="step">Réception confirmée <small>À venir</small></div></div>
+<div class="section-title">Créer une demande de jumelage</div>
+<div class="field"><label for="sum">Montant souhaité (FCFA)</label><input id="sum" type="number" min="5000" max="1000000" step="1000" value="25000"></div>
+<div class="field"><label for="duration">Durée souhaitée</label><select id="duration"><option>10 jours</option><option>16 jours</option><option>30 jours</option></select></div>
+<button class="btn" onclick="previewRequest()">Prévisualiser la demande</button><div id="toast" class="toast" aria-live="polite"></div>
+</section>
+<section id="wallet" class="panel"><div class="section-title">Suivi des opérations</div><div class="balance"><div class="eyebrow">MONTANTS FICTIFS</div><div class="amount">150 000 FCFA</div><div class="note">Cette page n'est pas un portefeuille de paiement réel.</div></div><div class="activity"><div>Contribution simulée<small>TC-001</small></div><b class="amount-sm">25 000 FCFA</b></div><div class="activity"><div>Réception simulée<small>TC-001</small></div><b class="amount-sm">25 000 FCFA</b></div><div class="disclaimer">Les dépôts, retraits, transferts Mobile Money et paiements réels ne sont pas activés dans cet aperçu.</div></section>
+<section id="profile" class="panel"><div class="section-title">Mon compte</div><div class="activity"><div>Informations personnelles<small>Profil de démonstration</small></div>›</div><div class="activity"><div>Sécurité du compte<small>Paramètres à connecter</small></div>›</div><div class="activity"><div>Assistance et réclamations<small>Support</small></div>›</div></section>
+<div class="disclaimer">APERÇU DE DÉMONSTRATION — données fictives. Aucune contribution, réception, rémunération ou opération financière réelle n'est effectuée. Les fonctionnalités financières nécessitent une intégration sécurisée et les vérifications réglementaires applicables.</div>
+</main>
+<nav class="tabs" aria-label="Navigation"><button class="active" data-tab="home" onclick="show('home')"><span>⌂</span>Accueil</button><button data-tab="matching" onclick="show('matching')"><span>♧</span>Jumelage</button><button data-tab="wallet" onclick="show('wallet')"><span>▣</span>Opérations</button><button data-tab="profile" onclick="show('profile')"><span>☺</span>Profil</button></nav>
+</div>
+<script>
+function show(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});}
+function previewRequest(){const n=Number(document.getElementById('sum').value);const t=document.getElementById('toast');if(!Number.isInteger(n)||n<5000||n>1000000){t.textContent='Saisissez un montant entre 5 000 et 1 000 000 FCFA.';return;}t.textContent='Aperçu créé localement : '+n.toLocaleString('fr-FR')+' FCFA. Rien n’a été envoyé ni enregistré.';}
+</script>
+</body></html>
