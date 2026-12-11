@@ -66,6 +66,15 @@ describe("TONTI CASH P2P prototype", () => {
     expect(deriveRequestStatus(100000, matches)).toBe("partially_matched");
   });
 
+  it("ne considère pas une proposition ou un paiement déclaré comme une couverture confirmée", () => {
+    const matches = [
+      { amountFcfa: 40000, status: "proposed" },
+      { amountFcfa: 30000, status: "payment_declared" },
+      { amountFcfa: 30000, status: "received" },
+    ] as P2PMatch[];
+    expect(deriveRequestStatus(100000, matches)).toBe("partially_matched");
+  });
+
   it("réserve la confirmation de réception au bénéficiaire", () => {
     const match = {
       id: "m1", requestId: "r1", contributorId: "giver", amountFcfa: 10000,
