@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795034247082,
+      "tag": "0000_tonti_cash_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795034276554,
+      "tag": "0001_admin_list_users",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795034838142,
+      "tag": "0002_contacts_ci",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795931595225,
+      "tag": "0003_secure_admin_join_decisions",
+      "breakpoints": true
+    }
+  ]
+}
