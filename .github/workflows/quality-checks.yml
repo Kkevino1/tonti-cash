@@ -2,7 +2,7 @@ name: TONTI CASH quality checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, free-dev-p2p]
   pull_request:
     branches: [main]
   workflow_dispatch:
