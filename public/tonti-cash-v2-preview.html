@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082f35"><title>TONTI CASH V2 — Aperçu</title>
+<style>
+:root{--bg:#f3f7f6;--ink:#15383a;--muted:#6b8583;--teal:#087e78;--deep:#082f35;--line:#e1ebe8;--white:#fff;--gold:#e7b85c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,#082f35,#0d5555);color:white;padding:22px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:850;letter-spacing:.09em;font-size:20px}.brand small{display:block;font-size:10px;letter-spacing:.2em;color:#b8d6d1;font-weight:600}
+.pill{border:1px solid #5b8986;border-radius:30px;padding:7px 12px;font-size:12px;color:#e0f2ee}
+main{max-width:1120px;margin:28px auto;padding:0 18px}.welcome{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.welcome h1{font-size:26px;margin:0 0 4px}.muted{color:var(--muted)}.demo{font-size:12px;background:#fff4dc;color:#8c641e;padding:8px 12px;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 18px #123b3508}.stat span{color:var(--muted);font-size:13px}.stat strong{display:block;font-size:25px;margin-top:6px}.stat em{font-style:normal;color:var(--teal);font-size:12px}
+.section{margin-top:20px}.section h2{font-size:17px;margin:0 0 12px}.modules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.module{min-height:115px}.ico{width:36px;height:36px;border-radius:11px;background:#e8f5f2;display:grid;place-items:center;font-size:19px;margin-bottom:10px}.module b{display:block}.module small{color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:20px}.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.tag{font-size:11px;background:#fff3d9;color:#8b641c;border-radius:20px;padding:4px 9px;white-space:nowrap}.steps{display:flex;gap:7px;margin:16px 0}.step{height:5px;flex:1;border-radius:8px;background:#e5eeeb}.step.done{background:var(--teal)}
+button{border:0;border-radius:10px;background:var(--teal);color:white;padding:11px 15px;font-weight:650;cursor:pointer}button.secondary{background:#eaf4f1;color:var(--teal)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.notice{margin-top:18px;background:#eaf4f1;border:1px solid #d3e7e1;padding:14px 16px;border-radius:14px;color:#315d58;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 15px}
+@media(max-width:760px){.grid,.modules{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.welcome{align-items:start;flex-direction:column}header{padding:18px}.welcome h1{font-size:22px}}
+@media(max-width:390px){.grid,.modules{grid-template-columns:1fr 1fr}.stat strong{font-size:21px}}
+</style></head>
+<body>
+<header><div class="brand">TONTI CASH<small>FINANCE COMMUNAUTAIRE</small></div><div class="pill">APERÇU V2 · MODE DÉMO</div></header>
+<main>
+<div class="welcome"><div><div class="muted">Espace membre</div><h1>Bonjour et bienvenue 👋</h1><div class="muted">Suivez vos activités et vos jumelages en toute simplicité.</div></div><div class="demo">Données fictives — aucune transaction réelle</div></div>
+<div class="grid">
+<div class="card stat"><span>Solde de démonstration</span><strong>125 000 F</strong><em>Compte de test</em></div>
+<div class="card stat"><span>Jumelages actifs</span><strong>03</strong><em>Exemple de suivi</em></div>
+<div class="card stat"><span>Contributions confirmées</span><strong>02</strong><em>Simulation</em></div>
+<div class="card stat"><span>Notifications</span><strong>04</strong><em>À consulter</em></div>
+</div>
+<section class="section"><h2>Vos services</h2><div class="modules">
+<div class="card module"><div class="ico">🤝</div><b>Jumelage P2P</b><small>Demandes et partenaires</small></div>
+<div class="card module"><div class="ico">🔄</div><b>Mes tontines</b><small>Cycles et participations</small></div>
+<div class="card module"><div class="ico">💳</div><b>Transactions</b><small>Historique des opérations</small></div>
+<div class="card module"><div class="ico">💬</div><b>Messagerie</b><small>Échanges entre partenaires</small></div>
+</div></section>
+<div class="layout">
+<section class="card"><h2>Suivi d'un jumelage — exemple</h2><div class="row"><span><b>Référence</b><br><small class="muted">TC-DEMO-001</small></span><span class="tag">En attente</span></div><div class="row"><span>Montant demandé</span><b>50 000 FCFA</b></div><div class="row"><span>Partenaire</span><b>Membre démo</b></div><div class="steps"><i class="step done"></i><i class="step done"></i><i class="step"></i><i class="step"></i></div><small class="muted">Demande créée → partenaire identifié → paiement → réception confirmée</small><div class="actions"><button onclick="alert('Démonstration uniquement : aucune opération ne sera exécutée.')">Voir le détail</button><button class="secondary" onclick="alert('La messagerie sera activée dans la version connectée.')">Messagerie</button></div></section>
+<section class="card"><h2>Sécurité et transparence</h2><div class="row"><span>Accès membre</span><b>Authentification prévue</b></div><div class="row"><span>Validation paiement</span><b>Contrôle serveur requis</b></div><div class="row"><span>Journal d'activité</span><b>Traçabilité prévue</b></div><div class="row"><span>Protection des données</span><b>Règles d'accès à finaliser</b></div><div class="notice">Cette maquette présente l'orientation de TONTI CASH V2. Elle n'est pas reliée à Supabase, à un portefeuille ni à un opérateur de paiement.</div></section>
+</div>
+</main><footer>TONTI CASH V2 · Maquette consultable · Version de démonstration sans argent réel</footer>
+</body></html>
