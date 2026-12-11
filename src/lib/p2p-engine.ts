@@ -133,8 +133,10 @@ export function deriveRequestStatus(
   requestedAmountFcfa: number,
   matches: Pick<P2PMatch, "amountFcfa" | "status">[],
 ): RequestStatus {
-  const active = matches.filter(m => !["expired"].includes(m.status));
-  const total = active.reduce((sum, m) => sum + m.amountFcfa, 0);
+  // Une proposition ou une déclaration de paiement ne constitue pas une réception confirmée.
+  // Seuls les jumelages reçus et clôturés comptent dans la couverture effective.
+  const confirmed = matches.filter(m => ["received", "closed"].includes(m.status));
+  const total = confirmed.reduce((sum, m) => sum + m.amountFcfa, 0);
   if (total <= 0) return "open";
   if (total < requestedAmountFcfa) return "partially_matched";
   return "matched";
