@@ -1,16 +1,16 @@
-name: Import TONTI CASH project archive
+name: Import TONTI CASH project files
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - "tonti-cash-github-ready.zip"
+      - "tonti-cash-github-ready/**"
 
 permissions:
   contents: write
 
 jobs:
-  extract:
+  import:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -19,41 +19,34 @@ jobs:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Extract project files safely
+      - name: Copy project files to repository root
         shell: bash
         run: |
           python - <<'PY'
           from pathlib import Path
-          from zipfile import ZipFile
           import shutil
 
-          archive = Path("tonti-cash-github-ready.zip")
-          if not archive.exists():
-              raise SystemExit("Archive tonti-cash-github-ready.zip not found at repository root")
-
+          source = Path("tonti-cash-github-ready")
           root = Path(".").resolve()
-          with ZipFile(archive) as z:
-              for item in z.infolist():
-                  name = item.filename.replace("\\", "/")
-                  parts = Path(name).parts
-                  if not parts or name.startswith("/") or ".." in parts:
-                      raise SystemExit(f"Unsafe archive path: {name}")
-                  if Path(name).name.lower().startswith(".env"):
-                      continue
-                  target = (root / name).resolve()
-                  if root not in target.parents and target != root:
-                      raise SystemExit(f"Unsafe destination: {name}")
-                  if item.is_dir():
-                      target.mkdir(parents=True, exist_ok=True)
-                      continue
-                  target.parent.mkdir(parents=True, exist_ok=True)
-                  with z.open(item) as src, target.open("wb") as dst:
-                      shutil.copyfileobj(src, dst)
+          if not source.is_dir():
+              raise SystemExit("Uploaded project folder not found")
 
-          archive.unlink()
+          for item in source.rglob("*"):
+              if not item.is_file():
+                  continue
+              relative = item.relative_to(source)
+              if item.name.lower().startswith(".env"):
+                  continue
+              destination = root / relative
+              if root not in destination.resolve().parents:
+                  raise SystemExit(f"Unsafe destination: {relative}")
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(item, destination)
+
+          shutil.rmtree(source)
           PY
 
-      - name: Commit extracted source
+      - name: Commit imported project
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
