@@ -181,3 +181,53 @@ Aucun rendement ou gain ne doit être présenté comme garanti. Les règles fina
 ## 14. État de réalisation
 
 À la date de cette version, ce document formalise les décisions fonctionnelles. Il ne prouve pas que le chat, les notifications, le moteur de jumelage, les validations, les intégrations Wave/PI-SPI ou la vérification USDT sont développés ou opérationnels. Le projet Lovable était précédemment signalé sans crédits disponibles ; aucune dépense ni publication n'est déclenchée par ce document.
+
+
+## 15. Inscription, connexion et récupération du compte
+
+### 15.1 Inscription
+Les champs retenus sont :
+- pseudo unique ;
+- numéro de téléphone obligatoire et vérifié par code SMS ;
+- mot de passe et confirmation du mot de passe ;
+- adresse e-mail facultative.
+
+Le numéro de téléphone sert à vérifier le compte et à récupérer l'accès. Il n'est pas l'identifiant de connexion.
+
+### 15.2 Connexion
+La connexion se fait **uniquement avec le pseudo et le mot de passe**. La connexion directe par numéro de téléphone ou par adresse e-mail n'est pas proposée.
+
+Le pseudo doit être normalisé et unique. Sa recherche et son association au compte doivent être effectuées côté serveur, sans exposer les adresses e-mail ni permettre d'énumérer les comptes. Les erreurs de connexion doivent rester génériques et les tentatives doivent être limitées.
+
+### 15.3 Mot de passe oublié
+Le membre peut demander une réinitialisation :
+- par e-mail, si une adresse e-mail a été ajoutée et vérifiée ;
+- par SMS, sur le numéro de téléphone vérifié.
+
+La réinitialisation exige un lien ou un code temporaire à usage unique, une durée d'expiration, une limitation des tentatives et une notification de sécurité après changement. Si le membre n'a pas d'e-mail enregistré, la récupération se fait par SMS.
+
+### 15.4 Précaution technique
+L'authentification actuelle du projet repose sur Supabase Auth avec e-mail et mot de passe. La connexion par pseudo nécessite donc une résolution sécurisée côté serveur ou une architecture d'identité adaptée. Ne jamais créer une recherche publique qui retourne l'e-mail associé à un pseudo. Le parcours exact doit être validé avec les capacités Supabase disponibles avant développement. Aucun changement manuel des migrations gérées par Lovable n'est autorisé.
+
+## 16. Assistance — contacter l'administration
+
+Un espace **« Contacter l'administration »** est disponible depuis l'espace membre, distinct du chat privé d'un jumelage.
+
+Le membre peut ouvrir une demande pour :
+- accès au compte et connexion ;
+- contribution ou paiement ;
+- jumelage ;
+- réception non confirmée ;
+- coordonnées et informations personnelles ;
+- réclamation ou contestation ;
+- toute autre préoccupation.
+
+Chaque demande comprend un sujet ou une catégorie, une description, une date de création et, si nécessaire, des pièces jointes. Le membre peut consulter les réponses et l'historique de sa demande dans la plateforme.
+
+L'administration peut consulter les demandes, répondre, demander des précisions, classer et faire évoluer leur statut : nouvelle, en cours, en attente du membre, résolue ou clôturée. Chaque réponse et changement de statut est horodaté et associé à son auteur. Le membre reçoit une notification interne lorsqu'une réponse ou une mise à jour est publiée.
+
+Les pièces jointes sont soumises aux mêmes exigences de confidentialité, de contrôle d'accès et d'intégrité que les preuves de jumelage. Une demande d'assistance ne donne pas à l'administration le droit de modifier les messages du chat privé de jumelage.
+
+## 17. État de réalisation — ajout des fonctions compte et assistance
+
+Les sections 15 et 16 sont des exigences fonctionnelles documentées. Elles ne signifient pas que la connexion par pseudo, la récupération par e-mail/SMS ou le centre d'assistance sont déjà développés, connectés à un service SMS/e-mail, testés ou activés. Les coûts et conditions des prestataires SMS/e-mail doivent être vérifiés avant toute activation ; aucune dépense n'est autorisée par cette spécification.
