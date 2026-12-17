@@ -87,3 +87,40 @@ Le fichier `.lovable/plan.md` contient un plan antérieur de module P2P en mode 
 - Ne pas activer de paiement réel ni afficher une preuve simulée comme une transaction confirmée.
 - Ne pas publier la V2 avant tests, vérification de sécurité et validation réglementaire.
 - Aucune dépense Lovable n'a été déclenchée par cet audit.
+
+
+## 6. Vérification complémentaire — authentification et assistance
+
+Vérification complémentaire effectuée sur les sources Lovable accessibles le 17 décembre 2026. Cette vérification est en lecture seule.
+
+### Authentification et récupération
+Fichiers examinés : `src/routes/auth.tsx` et `src/routes/reinitialiser.tsx`.
+- L'écran actuel exige une adresse e-mail pour se connecter, s'inscrire et demander une réinitialisation.
+- La connexion appelle Supabase Auth avec `signInWithPassword({ email, password })`.
+- L'inscription utilise e-mail, mot de passe et nom complet ; aucun pseudo ni numéro de téléphone n'est demandé.
+- La réinitialisation utilise `resetPasswordForEmail` et le lien mène à la page de nouveau mot de passe.
+- Aucun parcours de vérification SMS ou de réinitialisation par téléphone n'a été constaté.
+- La décision validée pour V2 (pseudo + mot de passe uniquement pour se connecter ; téléphone vérifié ; e-mail facultatif ; récupération par e-mail ou SMS) n'est donc pas encore implémentée.
+
+### Assistance membre
+Fichiers examinés : `src/routes/contact.tsx` et `src/lib/admin-requests.functions.ts`.
+- La page publique Contact affiche seulement les coordonnées configurées de l'exploitant.
+- Des fonctions serveur existent pour l'administration des demandes d'adhésion à des groupes.
+- Aucun centre de tickets membre correspondant à « Contacter l'administration » (création d'une demande, pièces jointes, réponses, statuts et historique membre) n'a été constaté dans les fichiers examinés.
+
+### Contraintes d'architecture
+- La base Supabase est activée.
+- `drizzle/schema.ts` est explicitement généré et ne doit pas être modifié à la main.
+- `AGENTS.md` interdit de modifier manuellement les migrations Supabase/Drizzle gérées par Lovable et les fichiers générés.
+- Le dépôt connecté à Lovable indique que les commits sur la branche connectée peuvent se synchroniser vers Lovable. Les modifications de code doivent donc rester prudentes et compatibles.
+- Le statut Lovable vérifié reste `needs_attention` avec `out_of_credits`. Aucun message de développement n'a été envoyé à Lovable et aucun crédit n'a été consommé.
+
+## 7. Prochaine séquence de travail — sans dépense
+
+1. Préparer une conception technique détaillée de l'authentification pseudo/téléphone/e-mail, sans exposer les adresses e-mail et sans endpoint public d'énumération des comptes.
+2. Préparer le modèle fonctionnel du centre d'assistance et les droits membre/administrateur.
+3. Faire valider l'architecture d'identité et les coûts éventuels des services SMS/e-mail avant de choisir une intégration.
+4. Lorsque l'agent Lovable pourra reprendre le travail sans dépense non autorisée, lui faire implémenter les changements de schéma via le mécanisme géré par Lovable, puis les parcours UI et serveur.
+5. Tester les parcours en environnement de démonstration avec des comptes et paiements fictifs.
+
+Aucun changement applicatif, aucune migration de base et aucun déploiement n'ont été effectués pendant cette vérification complémentaire.
