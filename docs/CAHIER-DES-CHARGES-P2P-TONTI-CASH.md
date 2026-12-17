@@ -41,7 +41,26 @@ Les coordonnées exactes utilisées pour un jumelage sont copiées dans un insta
 7. Une confirmation est enregistrée avec l'identité du validateur, la date, l'heure, le moyen et la référence de paiement.
 8. Les transitions sont exécutées côté serveur, de façon atomique et idempotente. Un paiement ne peut pas être confirmé deux fois.
 
-Pour les USDT, privilégier la vérification on-chain. Une capture d'écran seule ne suffit pas. Pour Wave ou PI-SPI, vérifier la référence et, lorsque disponible, utiliser un mécanisme de confirmation fiable du prestataire ou de l'établissement participant.
+### Preuve obligatoire pour un transfert USDT BEP20
+
+Pour déclarer un transfert de cryptomonnaie, le contributeur doit fournir **les deux éléments suivants** :
+
+1. **Une capture d'écran** du portefeuille ou de la plateforme utilisée, montrant les détails du transfert (montant, devise, adresse destinataire et état affiché).
+2. **Le hash de transaction (TXID)** correspondant au transfert sur le réseau BNB Smart Chain (BEP20).
+
+Le dossier reste en attente tant que les deux éléments ne sont pas fournis. La capture sert de pièce justificative, mais elle peut être falsifiée et ne confirme jamais à elle seule la réception.
+
+Le système ou l'administration doit vérifier le hash sur un explorateur blockchain ou auprès d'une source blockchain fiable et contrôler au minimum :
+- que la transaction existe et a réussi sur le réseau BNB Smart Chain ;
+- que le jeton transféré est bien le bon USDT BEP20 ;
+- que l'adresse destinataire correspond exactement aux coordonnées figées du jumelage ;
+- que le montant reçu correspond au montant attendu ;
+- que la transaction dispose du nombre de confirmations requis ;
+- que le hash n'a pas déjà été utilisé pour un autre paiement TONTI CASH.
+
+La confirmation ne peut être validée qu'après ces contrôles. En cas de hash invalide, transaction échouée, mauvais réseau, montant insuffisant ou adresse incorrecte, le paiement reste non confirmé et le dossier peut être transmis à l'administration. Aucun membre ne doit communiquer sa phrase de récupération (seed phrase) ni sa clé privée.
+
+Pour Wave ou PI-SPI, vérifier la référence et, lorsque disponible, utiliser un mécanisme de confirmation fiable du prestataire ou de l'établissement participant.
 
 ## 5. Délais et conséquences
 
