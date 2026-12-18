@@ -7,6 +7,7 @@
 - Devises choisies par contribution : FCFA ou USDT ; aucune conversion automatique.
 - Moyens envisagés : Wave et PI-SPI en FCFA ; USDT BEP20 sur BNB Smart Chain.
 - Les coordonnées de réception sont figées dans chaque jumelage.
+- La durée du cycle métier est fixée à 20 jours (elle ne remplace pas les délais opérationnels ci-dessous).
 - Le délai de paiement est de 24 heures à partir de la notification du jumelage.
 - Après déclaration du paiement, le receveur dispose de 24 heures pour confirmer ; sinon le dossier est transmis à l'administration et le cycle ne progresse pas automatiquement.
 - Un paiement USDT exige une capture et un TXID ; la capture seule ne prouve pas le paiement.
@@ -101,8 +102,9 @@ Le serveur doit, dans une transaction atomique :
 Si une vérification échoue, aucune partie de la transaction ne doit être conservée.
 
 ## 5. Délais et tâches planifiées
-Les délais ne doivent jamais dépendre de l'horloge du téléphone ou d'un minuteur navigateur.
-- À échéance de paiement : verrouiller le traitement concurrent, vérifier qu'aucune déclaration valide n'existe, annuler le jumelage, appliquer la suspension prévue, replacer le receveur dans la file selon les règles validées et notifier l'administration et les parties.
+La durée du cycle métier est de 20 jours. Elle doit être enregistrée et calculée séparément des échéances de paiement et de confirmation. Les délais ne doivent jamais dépendre de l'horloge du téléphone ou d'un minuteur navigateur.
+- À échéance de cycle (20 jours) : appliquer la règle métier de fin de cycle qui sera définie dans le parcours complet, sans confondre cette échéance avec une annulation automatique pour non-paiement.
+- À échéance de paiement (24 heures) : verrouiller le traitement concurrent, vérifier qu'aucune déclaration valide n'existe, annuler le jumelage, appliquer la suspension prévue, replacer le receveur dans la file selon les règles validées et notifier l'administration et les parties.
 - À échéance de confirmation : si aucune confirmation valide n'existe, passer en vérification requise, notifier l'administration et bloquer toute progression automatique.
 - Un traitement réessayable doit être idempotent : exécuter deux fois la même tâche ne doit pas créer deux annulations, deux suspensions ou deux notifications contradictoires.
 - Toute suspension et réactivation doit conserver un motif et l'identité de l'administrateur.
