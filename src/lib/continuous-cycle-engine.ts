@@ -38,9 +38,11 @@ const isPositiveSafeInteger = (value: number) =>
 
 export function isValidCyclePosition(position: CyclePosition): boolean {
   return (
+    typeof position === "object" &&
+    position !== null &&
     Number.isSafeInteger(position.tourNumber) &&
     position.tourNumber >= 1 &&
-    Number.isInteger(position.cycleNumber) &&
+    Number.isSafeInteger(position.cycleNumber) &&
     position.cycleNumber >= 1 &&
     position.cycleNumber <= CYCLES_PER_TOUR
   );
@@ -53,6 +55,9 @@ export function getNextCycle(position: CyclePosition): CyclePosition {
   }
 
   if (position.cycleNumber === CYCLES_PER_TOUR) {
+    if (position.tourNumber === Number.MAX_SAFE_INTEGER) {
+      throw new Error("Limite maximale des tours atteinte.");
+    }
     return { tourNumber: position.tourNumber + 1, cycleNumber: 1 };
   }
 
@@ -89,6 +94,12 @@ export function validateCycleAdvance(input: CycleAdvanceInput): CycleAdvanceResu
   }
   if (!Number.isSafeInteger(recontributedFcfa) || recontributedFcfa < 0) {
     return { ok: false, requiredRecontributionFcfa: requiredRecontribution(amountDueFcfa), ticketRequired: position.cycleNumber % 2 === 1, tourCompleted: false, error: "Montant recontribué invalide." };
+  }
+  if (typeof ticketPaid !== "boolean") {
+    return { ok: false, requiredRecontributionFcfa: requiredRecontribution(amountDueFcfa), ticketRequired: position.cycleNumber % 2 === 1, tourCompleted: false, error: "État du ticket invalide." };
+  }
+  if (position.cycleNumber === CYCLES_PER_TOUR && position.tourNumber === Number.MAX_SAFE_INTEGER) {
+    return { ok: false, requiredRecontributionFcfa: requiredRecontribution(amountDueFcfa), ticketRequired: false, tourCompleted: true, error: "Limite maximale des tours atteinte." };
   }
 
   const required = requiredRecontribution(amountDueFcfa);
