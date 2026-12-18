@@ -28,7 +28,7 @@ function Payments() {
   const [f, setF] = useState(empty);
   const [err, setErr] = useState<string | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error } = useQuery({
     queryKey: ["admin-payments"],
     queryFn: async () => {
       const [g, m, p] = await Promise.all([
@@ -36,6 +36,9 @@ function Payments() {
         supabase.from("group_members").select("group_id, user_id, profile:profiles(full_name)"),
         supabase.from("payments").select("*, profile:profiles(full_name), group:tontine_groups(name)").order("created_at", { ascending: false }).limit(200),
       ]);
+      if (g.error) throw g.error;
+      if (m.error) throw m.error;
+      if (p.error) throw p.error;
       return { groups: g.data ?? [], members: m.data ?? [], payments: p.data ?? [] };
     },
   });
@@ -70,7 +73,9 @@ function Payments() {
     setErr(null); setConfirmOpen(true);
   }
 
-  if (isLoading || !data) return <LoadingBlock />;
+  if (isLoading) return <LoadingBlock />;
+  if (isError) return <p className="text-sm text-destructive">Impossible de charger les paiements : {errMsg(error)}</p>;
+  if (!data) return <LoadingBlock />;
   return (
     <div className="space-y-6">
       <PageTitle title="Paiements" subtitle="Enregistrement manuel — mode démo, aucun paiement réel n'est exécuté." />
