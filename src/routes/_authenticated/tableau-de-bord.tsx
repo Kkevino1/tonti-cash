@@ -93,6 +93,26 @@ function Dashboard() {
         </Panel>
       </div>
 
+      <Panel title="Progression des tours TONTI CASH">
+        <p className="mb-4 text-sm text-muted-foreground">
+          Les tours sont illimités. Chaque tour comprend exactement quatre cycles ; après le cycle 4, le parcours reprend au cycle 1 du tour suivant.
+        </p>
+        <div className="grid grid-cols-4 gap-2">
+          {[1, 2, 3, 4].map((cycle) => (
+            <div key={cycle} className="rounded-xl border border-border bg-secondary/50 p-3 text-center">
+              <p className="text-xs text-muted-foreground">Cycle</p>
+              <p className="text-2xl font-bold">{cycle}</p>
+              <p className="mt-1 text-[11px] text-muted-foreground">{cycle === 4 ? "Fin du tour" : "Progression"}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 space-y-2 text-sm">
+          <p><strong>Recontribution :</strong> au moins 50 % du montant dû est requis pour valider le passage au cycle suivant.</p>
+          <p><strong>Ticket :</strong> obligatoire aux cycles impairs (1 et 3), avant le retour correspondant.</p>
+          <p className="text-xs text-muted-foreground">Règles affichées à titre de démonstration. Aucun paiement, blocage de fonds ou retour financier n'est exécuté par cet écran.</p>
+        </div>
+      </Panel>
+
       <Panel title="Historique des cotisations et distributions">
         {history.length === 0 ? <EmptyState icon={History} title="Aucune opération enregistrée" text="Les cotisations et distributions apparaîtront ici dès qu'un administrateur les enregistre." /> : (
           <div className="overflow-x-auto">
