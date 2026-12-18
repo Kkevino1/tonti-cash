@@ -1,6 +1,6 @@
 # TONTI CASH — Réconciliation des anciens plans P2P avec les décisions V2
 
-Date : 18 décembre 2026
+Date : 18 décembre 2026 — mise à jour : cycle métier fixé à 20 jours
 
 ## 1. Objet
 Le fichier historique `.lovable/plan.md` décrit un module P2P en mode démo avec des règles provisoires. Le cahier des charges P2P validé le 17 décembre 2026 et le plan technique du moteur P2P précisent des décisions plus récentes.
@@ -17,7 +17,7 @@ Ce document identifie les écarts à résoudre avant toute implémentation. Il n
 
 | Sujet | Ancien plan Lovable | Décision V2 documentée | Traitement avant codage |
 |---|---|---|---|
-| Cycle | 10 jours, paramétrable | Les règles de paiement et de confirmation P2P prévoient chacune 24 heures ; aucun cycle global de 10 jours n'est confirmé dans le cahier des charges récent | Ne pas réutiliser 10 jours comme règle de paiement. Clarifier séparément la durée d'un cycle métier si elle est encore nécessaire |
+| Cycle métier | Ancien plan : 10 jours | Nouvelle décision du propriétaire : cycle de 20 jours | Remplacer l'ancien paramètre de 10 jours par 20 jours. Cette durée de cycle est distincte des délais opérationnels de paiement et de confirmation de 24 heures |
 | Caution | 10 % indicative, séparée | Aucune caution n'est retenue dans le cahier des charges P2P récent | Désactiver/omettre ce mécanisme tant qu'il n'est pas explicitement validé |
 | Montants | Paramètres min/max dans p2p_settings | Ancienne décision de contribution de 5 000 à 1 000 000 FCFA mentionnée dans l'historique du projet, mais le cahier des charges P2P récent ne précise pas ici le barème final | Ne pas figer les limites dans le code avant confirmation du barème V2 |
 | Double consentement | Match accepté par demandeur et contributeur avant création d'obligation | Le cahier des charges récent précise un parcours de jumelage et les validations de paiement, mais ne décrit pas complètement les écrans et la séquence de consentement du jumelage | Conserver le principe de consentement explicite comme garde-fou ; définir précisément les étapes UX et les délais de réponse avant codage |
@@ -44,20 +44,21 @@ Pour la conception V2, appliquer les décisions les plus récentes du cahier des
 1. P2P direct : le contributeur transfère directement au receveur.
 2. Coordonnées de réception figées par jumelage.
 3. Pas de conversion automatique FCFA/USDT.
-4. Délai de paiement de 24 heures.
-5. Délai de confirmation de 24 heures, puis vérification administrative si nécessaire.
-6. USDT : capture et TXID obligatoires ; contrôle du réseau, du jeton, de l'adresse, du montant, du succès, des confirmations et de la non-réutilisation du hash.
-7. Chat immuable ; administration en lecture seule.
-8. Litige bloque la progression et prolonge la conservation.
-9. Archivage ordinaire après 5 jours.
-10. Aucune activation réelle ni promesse de rendement sans examen séparé.
+4. Durée du cycle métier : 20 jours.
+5. Délai de paiement : 24 heures à partir de la notification du jumelage.
+6. Délai de confirmation : 24 heures après déclaration, puis vérification administrative si nécessaire.
+7. USDT : capture et TXID obligatoires ; contrôle du réseau, du jeton, de l'adresse, du montant, du succès, des confirmations et de la non-réutilisation du hash.
+8. Chat immuable ; administration en lecture seule.
+9. Litige bloque la progression et prolonge la conservation.
+10. Archivage ordinaire après 5 jours.
+11. Aucune activation réelle ni promesse de rendement sans examen séparé.
 
 ## 6. Questions métier encore ouvertes
 Ces questions doivent être tranchées avant de figer le modèle de données ou les écrans :
 - Une demande peut-elle être couverte par plusieurs contributeurs ou doit-elle être financée par un seul contributeur ?
 - Le montant minimum et maximum de chaque contribution reste-t-il de 5 000 à 1 000 000 FCFA ?
 - Le double consentement du demandeur et du contributeur doit-il rester obligatoire pour chaque jumelage ?
-- Quelle durée définit un « cycle » métier, indépendamment des délais de paiement et de confirmation de 24 heures ?
+- La durée du cycle métier est fixée à 20 jours. Les délais opérationnels de paiement et de confirmation restent distincts.
 - Les anciennes formules de rendement 50 % / 100 % et la caution de 10 % sont-elles abandonnées pour cette V2 P2P ? Elles ne doivent pas être réintroduites automatiquement.
 
 ## 7. Consigne technique
