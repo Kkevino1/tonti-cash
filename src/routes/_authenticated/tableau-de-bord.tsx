@@ -25,8 +25,10 @@ function Dashboard() {
         supabase.from("payments").select("*, group:tontine_groups(name)").eq("user_id", uid).order("payment_date", { ascending: false }),
         supabase.from("distributions").select("*, group:tontine_groups(name)").eq("beneficiary_id", uid).order("distribution_date", { ascending: false }),
       ]);
-      for (const r of [memberships, payments, distributions]) if (r.error) throw r.error;
-      return { name: profile.data?.full_name ?? "", memberships: memberships.data!, payments: payments.data!, distributions: distributions.data! };
+      for (const r of [profile, memberships, payments, distributions]) {
+        if (r.error) throw r.error;
+      }
+      return { name: profile.data?.full_name ?? "", memberships: memberships.data ?? [], payments: payments.data ?? [], distributions: distributions.data ?? [] };
     },
   });
 
