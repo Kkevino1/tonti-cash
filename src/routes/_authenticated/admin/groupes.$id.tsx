@@ -25,7 +25,7 @@ function AdminGroup() {
   const navigate = useNavigate();
   const [edit, setEdit] = useState(false);
   const [addUser, setAddUser] = useState(""); const [addPos, setAddPos] = useState("");
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error } = useQuery({
     queryKey: ["admin-group", id],
     queryFn: async () => {
       const [g, m, p, d, u] = await Promise.all([
@@ -36,6 +36,10 @@ function AdminGroup() {
         supabase.rpc("admin_list_users"),
       ]);
       if (g.error) throw g.error;
+      if (m.error) throw m.error;
+      if (p.error) throw p.error;
+      if (d.error) throw d.error;
+      if (u.error) throw u.error;
       return { g: g.data, members: m.data ?? [], payments: p.data ?? [], dists: d.data ?? [], users: u.data ?? [] };
     },
   });
@@ -67,7 +71,9 @@ function AdminGroup() {
     onSuccess: done("Distribution enregistrée (démo)"), onError: (e) => toast.error(errMsg(e)),
   });
 
-  if (isLoading || !data) return <LoadingBlock />;
+  if (isLoading) return <LoadingBlock />;
+  if (isError) return <p className="text-sm text-destructive">Impossible de charger le groupe : {errMsg(error)}</p>;
+  if (!data) return <LoadingBlock />;
   const { g, members, payments, dists, users } = data;
   const usedPos = new Set(members.map((m) => m.payout_position));
   const freePos = Array.from({ length: g.max_members }, (_, i) => i + 1).filter((n) => !usedPos.has(n));
