@@ -38,6 +38,9 @@ function GroupDetail() {
         supabase.from("activity_log").select("*").eq("group_id", id).order("created_at", { ascending: false }).limit(30),
         supabase.from("join_requests").select("*").eq("group_id", id).eq("user_id", user!.id).order("created_at", { ascending: false }),
       ]);
+      for (const result of [members, payments, dists, activity, reqs]) {
+        if (result.error) throw result.error;
+      }
       const ms = members.data ?? [];
       return { g: g.data, members: ms, payments: payments.data ?? [], dists: dists.data ?? [], activity: activity.data ?? [], req: reqs.data?.[0], isMember: ms.some((m) => m.user_id === user!.id) };
     },
