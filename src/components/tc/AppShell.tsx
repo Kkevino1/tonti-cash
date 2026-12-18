@@ -1,6 +1,6 @@
 import { Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, Compass, LayoutDashboard, LogOut, ShieldCheck, UserRound } from "lucide-react";
+import { ArrowLeftRight, Bell, Compass, LayoutDashboard, LogOut, ShieldCheck, UserRound } from "lucide-react";
 import { Logo } from "./Logo";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin, useSession } from "@/hooks/use-auth";
@@ -32,6 +32,7 @@ export function AppShell() {
   const items = [
     { to: "/tableau-de-bord", label: "Accueil", icon: LayoutDashboard },
     { to: "/explorer", label: "Explorer", icon: Compass },
+    { to: "/jumelage", label: "Jumelage", icon: ArrowLeftRight },
     { to: "/notifications", label: "Alertes", icon: Bell, badge: unread },
     { to: "/profil", label: "Profil", icon: UserRound },
     ...(isAdmin ? [{ to: "/admin", label: "Admin", icon: ShieldCheck }] : []),
@@ -57,7 +58,7 @@ export function AppShell() {
       </header>
       <main className="mx-auto max-w-6xl px-4 py-6 md:py-10"><Outlet /></main>
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card md:hidden">
-        <div className={cn("grid", items.length === 5 ? "grid-cols-5" : "grid-cols-4")}>
+        <div className={cn("grid", items.length === 6 ? "grid-cols-6" : items.length === 5 ? "grid-cols-5" : "grid-cols-4")}>
           {items.map((i) => (
             <Link key={i.to} to={i.to} className="relative flex flex-col items-center gap-0.5 py-2 text-[11px] text-muted-foreground"
               activeProps={{ className: "text-primary font-semibold" }}>
