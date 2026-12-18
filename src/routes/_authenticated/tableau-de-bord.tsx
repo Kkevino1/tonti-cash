@@ -43,7 +43,7 @@ function Dashboard() {
     if (g.status === "termine" || g.status === "suspendu") return [];
     for (let n = 1; n <= g.max_members; n++) {
       const date = cycleDate(g.start_date, g.frequency as Frequency, n);
-      const done = data.payments.some((p) => p.group_id === g.id && p.cycle_number === n && p.status !== "rejete");
+      const done = data.payments.some((p) => p.group_id === g.id && p.cycle_number === n && isReceived(p.status));
       if (!done && date >= today) return [{ g, n, date, me: m.payout_position === n }];
     }
     return [];
