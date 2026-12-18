@@ -8,6 +8,7 @@ import { GroupCard } from "@/components/tc/GroupCard";
 import { EmptyState, LoadingBlock, PageTitle, StatusBadge } from "@/components/tc/ui-bits";
 import { Button } from "@/components/ui/button";
 import { requestStatusLabel } from "@/lib/tontine";
+import { errMsg } from "@/lib/db";
 
 export const Route = createFileRoute("/_authenticated/explorer")({
   head: () => ({ meta: [{ title: "Explorer les groupes | TONTI CASH" }, { name: "description", content: "Consultez les groupes de tontine et leurs règles." }] }),
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/_authenticated/explorer")({
 function Explorer() {
   const { user } = useSession();
   const [filter, setFilter] = useState<"tous" | "hebdomadaire" | "mensuelle">("tous");
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, error } = useQuery({
     queryKey: ["explorer", user?.id],
     enabled: !!user,
     queryFn: async () => {
@@ -26,11 +27,15 @@ function Explorer() {
         supabase.from("group_members").select("group_id").eq("user_id", user!.id),
         supabase.from("join_requests").select("group_id,status,created_at").eq("user_id", user!.id).order("created_at", { ascending: false }),
       ]);
-      if (g.error) throw g.error;
-      return { groups: g.data, mine: new Set(mine.data?.map((m) => m.group_id)), reqs: reqs.data ?? [] };
+      for (const result of [g, mine, reqs]) {
+        if (result.error) throw result.error;
+      }
+      return { groups: g.data ?? [], mine: new Set(mine.data?.map((m) => m.group_id) ?? []), reqs: reqs.data ?? [] };
     },
   });
-  if (isLoading || !data) return <LoadingBlock />;
+  if (isLoading) return <LoadingBlock />;
+  if (error) return <EmptyState icon={Compass} title="Impossible de charger les groupes" text={errMsg(error)} />;
+  if (!data) return <LoadingBlock />;
   const groups = data.groups.filter((g) => filter === "tous" || g.frequency === filter);
   return (
     <div>
